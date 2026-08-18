@@ -1,0 +1,2388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b38">
+
+<title>حكيم للإنترنت | إنترنت سريع ومستقر</title>
+
+<style>
+
+/* =========================
+   المتغيرات
+========================= */
+
+:root{
+    --primary:#087cff;
+    --primary2:#00b7ff;
+    --dark:#06152d;
+    --dark2:#0a2347;
+    --light:#f5f9ff;
+    --white:#ffffff;
+    --text:#102544;
+    --muted:#71809a;
+    --green:#20c968;
+    --border:#e5edf7;
+    --shadow:0 15px 45px rgba(10,50,100,.12);
+}
+
+/* =========================
+   Reset
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:
+    Tahoma,
+    Arial,
+    sans-serif;
+
+    background:var(--light);
+    color:var(--text);
+    line-height:1.8;
+}
+
+button,
+input,
+select,
+textarea{
+    font-family:inherit;
+}
+
+a{
+    text-decoration:none;
+}
+
+/* =========================
+   Header
+========================= */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+
+    background:rgba(6,21,45,.96);
+    backdrop-filter:blur(12px);
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+    color:white;
+
+    padding:13px 5%;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    gap:20px;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:900;
+    white-space:nowrap;
+}
+
+.logo span{
+    color:#36a9ff;
+}
+
+.logo-icon{
+    display:inline-flex;
+
+    width:43px;
+    height:43px;
+
+    align-items:center;
+    justify-content:center;
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--primary2)
+    );
+
+    border-radius:13px;
+
+    margin-left:8px;
+}
+
+/* Navigation */
+
+nav{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    gap:18px;
+
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:white;
+    font-size:14px;
+    font-weight:bold;
+
+    transition:.2s;
+}
+
+nav a:hover{
+    color:#45b0ff;
+}
+
+/* =========================
+   Buttons
+========================= */
+
+.btn{
+    display:inline-flex;
+
+    align-items:center;
+    justify-content:center;
+
+    gap:7px;
+
+    padding:12px 22px;
+
+    border:0;
+    border-radius:12px;
+
+    background:var(--primary);
+    color:white;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 10px 25px
+    rgba(8,124,255,.28);
+}
+
+.btn-green{
+    background:var(--green);
+}
+
+.btn-dark{
+    background:var(--dark);
+}
+
+/* =========================
+   Hero
+========================= */
+
+.hero{
+
+    min-height:680px;
+
+    padding:80px 7%;
+
+    display:grid;
+
+    grid-template-columns:
+    1.25fr
+    .75fr;
+
+    align-items:center;
+
+    gap:60px;
+
+    color:white;
+
+    background:
+
+    radial-gradient(
+        circle at 80% 20%,
+        rgba(0,183,255,.45),
+        transparent 30%
+    ),
+
+    radial-gradient(
+        circle at 20% 80%,
+        rgba(8,124,255,.35),
+        transparent 30%
+    ),
+
+    linear-gradient(
+        135deg,
+        #06152d,
+        #092f62,
+        #087cff
+    );
+
+    overflow:hidden;
+}
+
+.hero-content h1{
+    font-size:68px;
+
+    line-height:1.15;
+
+    margin-bottom:20px;
+}
+
+.hero-content h1 span{
+    color:#52bcff;
+}
+
+.hero-content .subtitle{
+    font-size:23px;
+
+    color:#e5f2ff;
+
+    max-width:700px;
+
+    margin-bottom:15px;
+}
+
+.hero-content .description{
+    color:#c6dcf5;
+
+    max-width:650px;
+
+    margin-bottom:30px;
+}
+
+.hero-buttons{
+    display:flex;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+}
+
+/* Hero Card */
+
+.hero-offer{
+
+    background:
+    rgba(255,255,255,.98);
+
+    color:var(--text);
+
+    padding:35px;
+
+    border-radius:28px;
+
+    text-align:center;
+
+    box-shadow:
+    0 30px 80px rgba(0,0,0,.35);
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.hero-offer::before{
+    content:"";
+
+    position:absolute;
+
+    width:150px;
+    height:150px;
+
+    border-radius:50%;
+
+    background:#087cff15;
+
+    top:-70px;
+    left:-70px;
+}
+
+.offer-label{
+
+    display:inline-block;
+
+    padding:5px 18px;
+
+    background:#ffe039;
+
+    border-radius:30px;
+
+    font-weight:bold;
+
+    margin-bottom:12px;
+}
+
+.hero-offer h2{
+    font-size:25px;
+}
+
+.offer-price{
+    font-size:60px;
+
+    line-height:1;
+
+    font-weight:900;
+
+    color:var(--primary);
+
+    margin:12px 0;
+}
+
+.offer-price small{
+    font-size:16px;
+
+    color:var(--muted);
+}
+
+/* =========================
+   General Sections
+========================= */
+
+section{
+    padding:85px 6%;
+}
+
+.section-head{
+    text-align:center;
+
+    max-width:750px;
+
+    margin:
+    0 auto
+    45px;
+}
+
+.section-head h2{
+    font-size:38px;
+
+    margin-bottom:10px;
+}
+
+.section-head p{
+    color:var(--muted);
+}
+
+/* =========================
+   Features
+========================= */
+
+.grid{
+    display:grid;
+
+    grid-template-columns:
+    repeat(
+        auto-fit,
+        minmax(220px,1fr)
+    );
+
+    gap:22px;
+}
+
+.card{
+    background:white;
+
+    border:1px solid var(--border);
+
+    border-radius:22px;
+
+    padding:27px;
+
+    box-shadow:var(--shadow);
+
+    transition:.25s;
+}
+
+.card:hover{
+    transform:translateY(-7px);
+
+    box-shadow:
+    0 20px 55px
+    rgba(10,50,100,.16);
+}
+
+.feature{
+    text-align:center;
+}
+
+.feature-icon{
+    width:70px;
+    height:70px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    margin:0 auto 15px;
+
+    border-radius:20px;
+
+    background:#eaf4ff;
+
+    font-size:34px;
+}
+
+.feature h3{
+    margin-bottom:8px;
+}
+
+.feature p{
+    color:var(--muted);
+}
+
+/* =========================
+   Plans
+========================= */
+
+.plans{
+    background:#eef5ff;
+}
+
+.plan{
+    position:relative;
+
+    overflow:hidden;
+
+    text-align:center;
+}
+
+.plan.popular{
+    border:2px solid var(--primary);
+
+    transform:translateY(-5px);
+}
+
+.popular-label{
+
+    position:absolute;
+
+    top:15px;
+    left:15px;
+
+    background:var(--primary);
+
+    color:white;
+
+    padding:4px 12px;
+
+    border-radius:20px;
+
+    font-size:12px;
+}
+
+.plan h3{
+    font-size:22px;
+
+    margin-bottom:10px;
+}
+
+.plan-price{
+
+    font-size:36px;
+
+    font-weight:900;
+
+    color:var(--primary);
+
+    margin:10px 0;
+}
+
+.plan-price span{
+
+    font-size:13px;
+
+    font-weight:normal;
+
+    color:var(--muted);
+}
+
+.plan ul{
+
+    list-style:none;
+
+    text-align:right;
+
+    margin:18px 0;
+}
+
+.plan li{
+
+    padding:5px 0;
+
+    color:#64738c;
+}
+
+.plan li::before{
+
+    content:"✓";
+
+    color:var(--green);
+
+    font-weight:bold;
+
+    margin-left:7px;
+}
+
+/* =========================
+   Products
+========================= */
+
+.products{
+    background:white;
+}
+
+.search-box{
+
+    max-width:600px;
+
+    margin:
+    0 auto
+    35px;
+}
+
+.search-box input{
+
+    width:100%;
+
+    padding:15px 18px;
+
+    border:1px solid #d7e1ef;
+
+    border-radius:14px;
+
+    outline:none;
+
+    font-size:16px;
+
+    background:#f8fbff;
+}
+
+.product{
+
+    overflow:hidden;
+
+    padding:0;
+
+    text-align:center;
+}
+
+.product-image{
+
+    width:100%;
+
+    height:210px;
+
+    object-fit:contain;
+
+    background:#f5f8fc;
+
+    padding:15px;
+
+}
+
+.product-info{
+
+    padding:23px;
+}
+
+.product h3{
+
+    font-size:21px;
+
+    margin-bottom:6px;
+}
+
+.product p{
+
+    color:var(--muted);
+
+    margin-bottom:15px;
+}
+
+.product-price{
+
+    color:var(--primary);
+
+    font-size:25px;
+
+    font-weight:bold;
+
+    margin-bottom:12px;
+}
+
+/* =========================
+   Coverage
+========================= */
+
+.coverage{
+
+    color:white;
+
+    background:
+
+    radial-gradient(
+        circle at 20% 20%,
+        #36a9ff55,
+        transparent 30%
+    ),
+
+    linear-gradient(
+        135deg,
+        #06152d,
+        #087cff
+    );
+
+    border-radius:30px;
+
+    padding:65px 35px;
+
+    text-align:center;
+}
+
+.coverage h2{
+
+    font-size:40px;
+
+    margin-bottom:10px;
+}
+
+.coverage p{
+
+    color:#e1efff;
+
+    max-width:650px;
+
+    margin:
+    0 auto 25px;
+}
+
+/* =========================
+   Subscribe
+========================= */
+
+.subscribe-section{
+
+    background:#eef5ff;
+}
+
+.form{
+
+    max-width:750px;
+
+    margin:auto;
+
+    background:white;
+
+    padding:32px;
+
+    border-radius:24px;
+
+    box-shadow:var(--shadow);
+}
+
+.form-group{
+    margin-bottom:12px;
+}
+
+.form label{
+
+    display:block;
+
+    font-weight:bold;
+
+    margin-bottom:5px;
+}
+
+.form input,
+.form select,
+.form textarea{
+
+    width:100%;
+
+    padding:14px;
+
+    border:
+    1px solid
+    #d6e0ed;
+
+    border-radius:11px;
+
+    outline:none;
+
+    font-size:16px;
+
+    background:#fbfdff;
+}
+
+.form input:focus,
+.form select:focus,
+.form textarea:focus{
+
+    border-color:var(--primary);
+
+    box-shadow:
+    0 0 0 3px
+    #087cff12;
+}
+
+.form textarea{
+
+    min-height:120px;
+
+    resize:vertical;
+}
+
+/* =========================
+   Contact
+========================= */
+
+.contact-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(2,1fr);
+
+    gap:22px;
+}
+
+.contact-card{
+
+    text-align:center;
+}
+
+.phone{
+
+    display:block;
+
+    direction:ltr;
+
+    color:var(--primary);
+
+    font-size:24px;
+
+    font-weight:bold;
+
+    margin:7px 0;
+}
+
+/* =========================
+   Footer
+========================= */
+
+footer{
+
+    background:var(--dark);
+
+    color:white;
+
+    padding:50px 6%;
+
+    text-align:center;
+}
+
+.footer-logo{
+
+    font-size:30px;
+
+    font-weight:900;
+
+    margin-bottom:10px;
+}
+
+.footer-logo span{
+
+    color:#39aaff;
+}
+
+footer p{
+
+    color:#b9c9df;
+
+    margin:5px 0;
+}
+
+/* =========================
+   WhatsApp Floating
+========================= */
+
+.whatsapp-float{
+
+    position:fixed;
+
+    left:20px;
+
+    bottom:20px;
+
+    width:62px;
+
+    height:62px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:var(--green);
+
+    color:white;
+
+    border-radius:50%;
+
+    font-size:30px;
+
+    z-index:999;
+
+    box-shadow:
+    0 8px 30px
+    rgba(0,0,0,.25);
+
+    transition:.25s;
+}
+
+.whatsapp-float:hover{
+
+    transform:
+    scale(1.1);
+}
+
+/* =========================
+   Responsive
+========================= */
+
+@media(max-width:950px){
+
+    header{
+
+        justify-content:center;
+    }
+
+    nav{
+
+        order:3;
+
+        width:100%;
+    }
+
+    .hero{
+
+        grid-template-columns:1fr;
+
+        text-align:center;
+    }
+
+    .hero-content h1{
+
+        font-size:48px;
+    }
+
+    .hero-buttons{
+
+        justify-content:center;
+    }
+
+    .hero-offer{
+
+        max-width:400px;
+
+        width:100%;
+
+        margin:auto;
+    }
+}
+
+@media(max-width:650px){
+
+    section{
+
+        padding:
+        60px 5%;
+    }
+
+    .section-head h2{
+
+        font-size:30px;
+    }
+
+    .hero{
+
+        padding:
+        65px 5%;
+    }
+
+    .hero-content h1{
+
+        font-size:40px;
+    }
+
+    .hero-content .subtitle{
+
+        font-size:18px;
+    }
+
+    .contact-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    nav{
+
+        gap:9px;
+    }
+
+    nav a{
+
+        font-size:12px;
+    }
+
+    .logo{
+
+        font-size:22px;
+    }
+
+    .offer-price{
+
+        font-size:48px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header>
+
+    <div class="logo">
+
+        <span class="logo-icon">📡</span>
+
+        حكيم
+        <span>للإنترنت</span>
+
+    </div>
+
+    <nav>
+
+        <a href="#home">الرئيسية</a>
+
+        <a href="#services">خدماتنا</a>
+
+        <a href="#plans">الباقات</a>
+
+        <a href="#products">المتجر</a>
+
+        <a href="#coverage">التغطية</a>
+
+        <a href="#subscribe">اشتراك</a>
+
+        <a href="#contact">اتصل بنا</a>
+
+    </nav>
+
+    <a
+        class="btn btn-green"
+        href="https://wa.me/9647518041394"
+        target="_blank">
+
+        💬 واتساب
+
+    </a>
+
+</header>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section
+    class="hero"
+    id="home">
+
+    <div class="hero-content">
+
+        <h1>
+
+            حكيم
+            <span>للإنترنت</span>
+
+        </h1>
+
+        <div class="subtitle">
+
+            إنترنت سريع ومستقر...
+            اتصال دائم أينما كنت.
+
+        </div>
+
+        <p class="description">
+
+            نوفر خدمات الإنترنت والربط اللاسلكي
+            والراوترات وأجهزة الشبكات مع دعم
+            ومتابعة للمشتركين.
+
+        </p>
+
+        <div class="hero-buttons">
+
+            <a
+                class="btn"
+                href="#plans">
+
+                📡 شاهد الباقات
+
+            </a>
+
+            <a
+                class="btn btn-green"
+                href="#subscribe">
+
+                📝 اطلب اشتراك
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-offer">
+
+        <div class="offer-label">
+
+            🔥 عرض خاص
+
+        </div>
+
+        <h2>
+
+            للمشتركين الجدد
+
+        </h2>
+
+        <div class="offer-price">
+
+            25,000
+
+            <small>د.ع</small>
+
+        </div>
+
+        <p>
+
+            اشتراك شهر واحد
+
+        </p>
+
+        <p>
+
+            <b>
+                العرض لفترة محدودة
+            </b>
+
+        </p>
+
+        <br>
+
+        <a
+            class="btn"
+            href="#subscribe">
+
+            اشترك الآن
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SERVICES
+===================================================== -->
+
+<section id="services">
+
+    <div class="section-head">
+
+        <h2>
+            لماذا تختار حكيم للإنترنت؟
+        </h2>
+
+        <p>
+            خدمات متكاملة للإنترنت والشبكات
+            في مكان واحد.
+        </p>
+
+    </div>
+
+
+    <div class="grid">
+
+
+        <div class="card feature">
+
+            <div class="feature-icon">
+                📡
+            </div>
+
+            <h3>
+                إنترنت مستقر
+            </h3>
+
+            <p>
+                خدمة إنترنت مناسبة للاستخدام
+                اليومي والترفيه والعمل.
+            </p>
+
+        </div>
+
+
+        <div class="card feature">
+
+            <div class="feature-icon">
+                ⚡
+            </div>
+
+            <h3>
+                باقات متنوعة
+            </h3>
+
+            <p>
+                اختر الباقة التي تناسب
+                احتياجاتك وميزانيتك.
+            </p>
+
+        </div>
+
+
+        <div class="card feature">
+
+            <div class="feature-icon">
+                🛠️
+            </div>
+
+            <h3>
+                دعم فني
+            </h3>
+
+            <p>
+                متابعة واستفسارات ودعم
+                للمشتركين.
+            </p>
+
+        </div>
+
+
+        <div class="card feature">
+
+            <div class="feature-icon">
+                🛜
+            </div>
+
+            <h3>
+                أجهزة شبكات
+            </h3>
+
+            <p>
+                راوترات وأجهزة ربط
+                وإكسسوارات متنوعة.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     PLANS
+===================================================== -->
+
+<section
+    class="plans"
+    id="plans">
+
+    <div class="section-head">
+
+        <h2>
+            باقات الإنترنت
+        </h2>
+
+        <p>
+            اختر الباقة المناسبة لك.
+        </p>
+
+    </div>
+
+
+    <div class="grid">
+
+
+        <div class="card plan">
+
+            <h3>Economy</h3>
+
+            <div class="plan-price">
+                30,000
+                <span>د.ع</span>
+            </div>
+
+            <ul>
+                <li>اشتراك شهري</li>
+                <li>دعم فني</li>
+                <li>خدمة مستقرة</li>
+            </ul>
+
+            <a
+                class="btn"
+                href="#subscribe">
+
+                اختيار الباقة
+
+            </a>
+
+        </div>
+
+
+        <div class="card plan">
+
+            <h3>Plus</h3>
+
+            <div class="plan-price">
+                35,000
+                <span>د.ع</span>
+            </div>
+
+            <ul>
+                <li>اشتراك شهري</li>
+                <li>دعم فني</li>
+                <li>خدمة مستقرة</li>
+            </ul>
+
+            <a
+                class="btn"
+                href="#subscribe">
+
+                اختيار الباقة
+
+            </a>
+
+        </div>
+
+
+        <div class="card plan popular">
+
+            <div class="popular-label">
+                الأكثر طلباً
+            </div>
+
+            <h3>Standard</h3>
+
+            <div class="plan-price">
+                45,000
+                <span>د.ع</span>
+            </div>
+
+            <ul>
+                <li>اشتراك شهري</li>
+                <li>دعم فني</li>
+                <li>خدمة مستقرة</li>
+            </ul>
+
+            <a
+                class="btn"
+                href="#subscribe">
+
+                اختيار الباقة
+
+            </a>
+
+        </div>
+
+
+        <div class="card plan">
+
+            <h3>Turbo</h3>
+
+            <div class="plan-price">
+                60,000
+                <span>د.ع</span>
+            </div>
+
+            <ul>
+                <li>اشتراك شهري</li>
+                <li>دعم فني</li>
+                <li>خدمة مستقرة</li>
+            </ul>
+
+            <a
+                class="btn"
+                href="#subscribe">
+
+                اختيار الباقة
+
+            </a>
+
+        </div>
+
+
+        <div class="card plan">
+
+            <h3>More</h3>
+
+            <div class="plan-price">
+                75,000
+                <span>د.ع</span>
+            </div>
+
+            <ul>
+                <li>اشتراك شهري</li>
+                <li>دعم فني</li>
+                <li>خدمة مستقرة</li>
+            </ul>
+
+            <a
+                class="btn"
+                href="#subscribe">
+
+                اختيار الباقة
+
+            </a>
+
+        </div>
+
+
+        <div class="card plan">
+
+            <h3>Eco 3 Months</h3>
+
+            <div class="plan-price">
+                105,000
+                <span>د.ع</span>
+            </div>
+
+            <ul>
+                <li>اشتراك 3 أشهر</li>
+                <li>دعم فني</li>
+                <li>خدمة مستقرة</li>
+            </ul>
+
+            <a
+                class="btn"
+                href="#subscribe">
+
+                اختيار الباقة
+
+            </a>
+
+        </div>
+
+
+        <div class="card plan">
+
+            <h3>Plus 3 Months</h3>
+
+            <div class="plan-price">
+                120,000
+                <span>د.ع</span>
+            </div>
+
+            <ul>
+                <li>اشتراك 3 أشهر</li>
+                <li>دعم فني</li>
+                <li>خدمة مستقرة</li>
+            </ul>
+
+            <a
+                class="btn"
+                href="#subscribe">
+
+                اختيار الباقة
+
+            </a>
+
+        </div>
+
+
+        <div class="card plan">
+
+            <h3>Business Pro</h3>
+
+            <div class="plan-price">
+                120,000
+                <span>د.ع</span>
+            </div>
+
+            <ul>
+                <li>باقة أعمال</li>
+                <li>دعم فني</li>
+                <li>خدمة مستقرة</li>
+            </ul>
+
+            <a
+                class="btn"
+                href="#subscribe">
+
+                اختيار الباقة
+
+            </a>
+
+        </div>
+
+
+        <div class="card plan">
+
+            <h3>Standard 3 Month</h3>
+
+            <div class="plan-price">
+                135,000
+                <span>د.ع</span>
+            </div>
+
+            <ul>
+                <li>اشتراك 3 أشهر</li>
+                <li>دعم فني</li>
+                <li>خدمة مستقرة</li>
+            </ul>
+
+            <a
+                class="btn"
+                href="#subscribe">
+
+                اختيار الباقة
+
+            </a>
+
+        </div>
+
+
+        <div class="card plan">
+
+            <h3>Eco 6 Months</h3>
+
+            <div class="plan-price">
+                210,000
+                <span>د.ع</span>
+            </div>
+
+            <ul>
+                <li>اشتراك 6 أشهر</li>
+                <li>دعم فني</li>
+                <li>خدمة مستقرة</li>
+            </ul>
+
+            <a
+                class="btn"
+                href="#subscribe">
+
+                اختيار الباقة
+
+            </a>
+
+        </div>
+
+
+        <div class="card plan">
+
+            <h3>Plus 6 Months</h3>
+
+            <div class="plan-price">
+                240,000
+                <span>د.ع</span>
+            </div>
+
+            <ul>
+                <li>اشتراك 6 أشهر</li>
+                <li>دعم فني</li>
+                <li>خدمة مستقرة</li>
+            </ul>
+
+            <a
+                class="btn"
+                href="#subscribe">
+
+                اختيار الباقة
+
+            </a>
+
+        </div>
+
+
+        <div class="card plan">
+
+            <h3>Standard 6 Month</h3>
+
+            <div class="plan-price">
+                270,000
+                <span>د.ع</span>
+            </div>
+
+            <ul>
+                <li>اشتراك 6 أشهر</li>
+                <li>دعم فني</li>
+                <li>خدمة مستقرة</li>
+            </ul>
+
+            <a
+                class="btn"
+                href="#subscribe">
+
+                اختيار الباقة
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     PRODUCTS
+===================================================== -->
+
+<section
+    class="products"
+    id="products">
+
+    <div class="section-head">
+
+        <h2>
+            متجر الأجهزة والإكسسوارات
+        </h2>
+
+        <p>
+            راوترات وأجهزة شبكات ومستلزمات متنوعة.
+        </p>
+
+    </div>
+
+
+    <div class="search-box">
+
+        <input
+            type="search"
+            id="search"
+            placeholder="🔎 ابحث عن منتج..."
+            onkeyup="searchProducts()">
+
+    </div>
+
+
+    <div
+        class="grid"
+        id="productGrid">
+
+
+        <!-- Product 1 -->
+
+        <div
+            class="card product"
+            data-name="Tenda AC10">
+
+            <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1606904825846-647eb07f5be2?auto=format&fit=crop&w=800&q=80"
+                alt="Tenda AC10">
+
+            <div class="product-info">
+
+                <h3>
+                    Tenda AC10
+                </h3>
+
+                <p>
+                    راوتر Wi-Fi منزلي
+                </p>
+
+                <div class="product-price">
+                    اتصل للسعر
+                </div>
+
+                <a
+                    class="btn btn-green"
+                    target="_blank"
+                    href="https://wa.me/9647518041394?text=السلام عليكم، أريد الاستفسار عن Tenda AC10">
+
+                    💬 اطلب الآن
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Product 2 -->
+
+        <div
+            class="card product"
+            data-name="Tenda F3">
+
+            <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80"
+                alt="Tenda F3">
+
+            <div class="product-info">
+
+                <h3>
+                    Tenda F3
+                </h3>
+
+                <p>
+                    راوتر منزلي
+                </p>
+
+                <div class="product-price">
+                    اتصل للسعر
+                </div>
+
+                <a
+                    class="btn btn-green"
+                    target="_blank"
+                    href="https://wa.me/9647518041394?text=السلام عليكم، أريد الاستفسار عن Tenda F3">
+
+                    💬 اطلب الآن
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Product 3 -->
+
+        <div
+            class="card product"
+            data-name="Tenda N301">
+
+            <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1562408590-e32931084e23?auto=format&fit=crop&w=800&q=80"
+                alt="Tenda N301">
+
+            <div class="product-info">
+
+                <h3>
+                    Tenda N301
+                </h3>
+
+                <p>
+                    Wireless N300
+                </p>
+
+                <div class="product-price">
+                    اتصل للسعر
+                </div>
+
+                <a
+                    class="btn btn-green"
+                    target="_blank"
+                    href="https://wa.me/9647518041394?text=السلام عليكم، أريد الاستفسار عن Tenda N301">
+
+                    💬 اطلب الآن
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Product 4 -->
+
+        <div
+            class="card product"
+            data-name="LiteBeam">
+
+            <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80"
+                alt="LiteBeam">
+
+            <div class="product-info">
+
+                <h3>
+                    LiteBeam
+                </h3>
+
+                <p>
+                    جهاز ربط لاسلكي
+                </p>
+
+                <div class="product-price">
+                    اتصل للسعر
+                </div>
+
+                <a
+                    class="btn btn-green"
+                    target="_blank"
+                    href="https://wa.me/9647518041394?text=السلام عليكم، أريد الاستفسار عن LiteBeam">
+
+                    💬 اطلب الآن
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Product 5 -->
+
+        <div
+            class="card product"
+            data-name="POE">
+
+            <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1625842268584-8f3296236761?auto=format&fit=crop&w=800&q=80"
+                alt="POE">
+
+            <div class="product-info">
+
+                <h3>
+                    POE
+                </h3>
+
+                <p>
+                    مزود طاقة للشبكات
+                </p>
+
+                <div class="product-price">
+                    اتصل للسعر
+                </div>
+
+                <a
+                    class="btn btn-green"
+                    target="_blank"
+                    href="https://wa.me/9647518041394?text=السلام عليكم، أريد الاستفسار عن POE">
+
+                    💬 اطلب الآن
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Product 6 -->
+
+        <div
+            class="card product"
+            data-name="كابل شبكة">
+
+            <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80"
+                alt="كابل شبكة">
+
+            <div class="product-info">
+
+                <h3>
+                    كابل شبكة
+                </h3>
+
+                <p>
+                    كابلات ومستلزمات التوصيل
+                </p>
+
+                <div class="product-price">
+                    اتصل للسعر
+                </div>
+
+                <a
+                    class="btn btn-green"
+                    target="_blank"
+                    href="https://wa.me/9647518041394?text=السلام عليكم، أريد الاستفسار عن كابل شبكة">
+
+                    💬 اطلب الآن
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Product 7 -->
+
+        <div
+            class="card product"
+            data-name="RJ45">
+
+            <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1625314868143-20e93ce3a7f1?auto=format&fit=crop&w=800&q=80"
+                alt="RJ45">
+
+            <div class="product-info">
+
+                <h3>
+                    RJ45
+                </h3>
+
+                <p>
+                    رؤوس كابلات الشبكة
+                </p>
+
+                <div class="product-price">
+                    اتصل للسعر
+                </div>
+
+                <a
+                    class="btn btn-green"
+                    target="_blank"
+                    href="https://wa.me/9647518041394?text=السلام عليكم، أريد الاستفسار عن RJ45">
+
+                    💬 اطلب الآن
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Product 8 -->
+
+        <div
+            class="card product"
+            data-name="إكسسوارات الشبكات">
+
+            <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1591405351990-4726e331f141?auto=format&fit=crop&w=800&q=80"
+                alt="إكسسوارات الشبكات">
+
+            <div class="product-info">
+
+                <h3>
+                    إكسسوارات الشبكات
+                </h3>
+
+                <p>
+                    مستلزمات شبكات متنوعة
+                </p>
+
+                <div class="product-price">
+                    اتصل للسعر
+                </div>
+
+                <a
+                    class="btn btn-green"
+                    target="_blank"
+                    href="https://wa.me/9647518041394?text=السلام عليكم، أريد الاستفسار عن إكسسوارات الشبكات">
+
+                    💬 اطلب الآن
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     COVERAGE
+===================================================== -->
+
+<section id="coverage">
+
+    <div class="coverage">
+
+        <h2>
+            📍 هل منطقتك مشمولة بالتغطية؟
+        </h2>
+
+        <p>
+
+            أرسل موقعك إلينا عبر واتساب
+            وسنساعدك في معرفة إمكانية توفير الخدمة.
+
+        </p>
+
+        <a
+            class="btn btn-green"
+            target="_blank"
+            href="https://wa.me/9647518041394?text=السلام عليكم، أريد التأكد من توفر تغطية حكيم للإنترنت في منطقتي">
+
+            تحقق من التغطية
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SUBSCRIBE
+===================================================== -->
+
+<section
+    class="subscribe-section"
+    id="subscribe">
+
+    <div class="section-head">
+
+        <h2>
+            📝 طلب اشتراك جديد
+        </h2>
+
+        <p>
+            املأ البيانات وسيتم إرسال الطلب
+            مباشرة إلى واتساب.
+        </p>
+
+    </div>
+
+
+    <div class="form">
+
+
+        <div class="form-group">
+
+            <label>
+                الاسم الكامل
+            </label>
+
+            <input
+                id="customerName"
+                type="text"
+                placeholder="اكتب اسمك">
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                رقم الهاتف
+            </label>
+
+            <input
+                id="customerPhone"
+                type="tel"
+                placeholder="07xxxxxxxxx">
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                المنطقة
+            </label>
+
+            <input
+                id="customerLocation"
+                type="text"
+                placeholder="اكتب المنطقة">
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                اختر الباقة
+            </label>
+
+            <select id="customerPlan">
+
+                <option>
+                    اختر الباقة
+                </option>
+
+                <option>
+                    Economy - 30,000 د.ع
+                </option>
+
+                <option>
+                    Plus - 35,000 د.ع
+                </option>
+
+                <option>
+                    Standard - 45,000 د.ع
+                </option>
+
+                <option>
+                    Turbo - 60,000 د.ع
+                </option>
+
+                <option>
+                    More - 75,000 د.ع
+                </option>
+
+                <option>
+                    Eco 3 Months - 105,000 د.ع
+                </option>
+
+                <option>
+                    Plus 3 Months - 120,000 د.ع
+                </option>
+
+                <option>
+                    Business Pro - 120,000 د.ع
+                </option>
+
+                <option>
+                    Standard 3 Month - 135,000 د.ع
+                </option>
+
+                <option>
+                    Eco 6 Months - 210,000 د.ع
+                </option>
+
+                <option>
+                    Plus 6 Months - 240,000 د.ع
+                </option>
+
+                <option>
+                    Standard 6 Month - 270,000 د.ع
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                ملاحظات
+            </label>
+
+            <textarea
+                id="customerNote"
+                placeholder="أي ملاحظات إضافية..."></textarea>
+
+        </div>
+
+
+        <button
+            class="btn btn-green"
+            style="width:100%"
+            onclick="sendSubscription()">
+
+            💬 إرسال الطلب عبر واتساب
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CONTACT
+===================================================== -->
+
+<section id="contact">
+
+    <div class="section-head">
+
+        <h2>
+            📞 تواصل معنا
+        </h2>
+
+        <p>
+            نحن جاهزون لاستقبال استفساراتكم وطلبات الاشتراك.
+        </p>
+
+    </div>
+
+
+    <div class="contact-grid">
+
+
+        <div class="card contact-card">
+
+            <div class="feature-icon">
+                📱
+            </div>
+
+            <h3>
+                أرقام الهاتف
+            </h3>
+
+            <a
+                class="phone"
+                href="tel:07518041394">
+
+                07518041394
+
+            </a>
+
+            <a
+                class="phone"
+                href="tel:07866123867">
+
+                07866123867
+
+            </a>
+
+        </div>
+
+
+        <div class="card contact-card">
+
+            <div class="feature-icon">
+                💬
+            </div>
+
+            <h3>
+                واتساب
+            </h3>
+
+            <p>
+                للاشتراك والاستفسار والطلبات
+            </p>
+
+            <br>
+
+            <a
+                class="btn btn-green"
+                target="_blank"
+                href="https://wa.me/9647518041394">
+
+                فتح واتساب
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <div class="footer-logo">
+
+        حكيم
+        <span>للإنترنت</span>
+        📡
+
+    </div>
+
+    <p>
+        إنترنت سريع • اتصال دائم • خدمة موثوقة
+    </p>
+
+    <p>
+        © 2026 حكيم للإنترنت
+    </p>
+
+</footer>
+
+
+<!-- =====================================================
+     FLOATING WHATSAPP
+===================================================== -->
+
+<a
+    class="whatsapp-float"
+    href="https://wa.me/9647518041394"
+    target="_blank"
+    title="تواصل عبر واتساب">
+
+    💬
+
+</a>
+
+
+<script>
+
+/* ============================================
+   البحث في المنتجات
+============================================ */
+
+function searchProducts(){
+
+    let input =
+        document
+        .getElementById("search")
+        .value
+        .toLowerCase();
+
+    let products =
+        document
+        .querySelectorAll(".product");
+
+    products.forEach(function(product){
+
+        let name =
+            product
+            .getAttribute("data-name")
+            .toLowerCase();
+
+        if(name.includes(input)){
+
+            product.style.display = "";
+
+        }else{
+
+            product.style.display = "none";
+
+        }
+
+    });
+
+}
+
+
+/* ============================================
+   إرسال طلب الاشتراك إلى واتساب
+============================================ */
+
+function sendSubscription(){
+
+    let name =
+        document
+        .getElementById("customerName")
+        .value
+        .trim();
+
+    let phone =
+        document
+        .getElementById("customerPhone")
+        .value
+        .trim();
+
+    let location =
+        document
+        .getElementById("customerLocation")
+        .value
+        .trim();
+
+    let plan =
+        document
+        .getElementById("customerPlan")
+        .value;
+
+    let note =
+        document
+        .getElementById("customerNote")
+        .value
+        .trim();
+
+
+    if(!name){
+
+        alert("يرجى كتابة الاسم");
+
+        return;
+
+    }
+
+
+    if(!phone){
+
+        alert("يرجى كتابة رقم الهاتف");
+
+        return;
+
+    }
+
+
+    if(
+        !plan ||
+        plan === "اختر الباقة"
+    ){
+
+        alert("يرجى اختيار الباقة");
+
+        return;
+
+    }
+
+
+    let message =
+
+`📡 طلب اشتراك جديد - حكيم للإنترنت
+
+👤 الاسم:
+${name}
+
+📱 رقم الهاتف:
+${phone}
+
+📍 المنطقة:
+${location || "غير محددة"}
+
+📦 الباقة:
+${plan}
+
+📝 الملاحظات:
+${note || "لا توجد ملاحظات"}`;
+
+
+    let whatsappNumber =
+        "9647518041394";
+
+
+    let url =
+        "https://wa.me/" +
+        whatsappNumber +
+        "?text=" +
+        encodeURIComponent(message);
+
+
+    window.open(
+        url,
+        "_blank"
+    );
+
+}
+
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  
+</body>
+
+</html>
